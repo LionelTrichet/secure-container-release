@@ -58,7 +58,7 @@ The runtime image is distroless and static: no shell, no package manager. It run
 
 ## Base Image Pinning
 
-`golang:1.27.1-bookworm` and `gcr.io/distroless/static-debian13:nonroot` are referenced by tag and digest. The digest decides what is pulled. Dependabot proposes base image updates weekly; an update changes the pinned digest in a reviewed pull request.
+`golang:1.27.5-bookworm` and `gcr.io/distroless/static-debian13:nonroot` are referenced by tag and digest. The digest decides what is pulled. Dependabot proposes base image and Action updates weekly. Its pull requests change only the pinned reference, so `make check` fails until the allowlist in `scripts/verify-action-pins.sh`, the expected images in `scripts/verify-dockerfile.sh` and `build/versions.env` are updated in the same change. Updates land as one reviewed commit that moves every copy of a pin together.
 
 ## BuildKit Pinning
 

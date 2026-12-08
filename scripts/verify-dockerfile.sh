@@ -8,8 +8,8 @@ set -euo pipefail
 dockerfile="${REPO_ROOT}/Dockerfile"
 [[ -f "${dockerfile}" ]] || fail "Dockerfile not found"
 
-readonly EXPECTED_BUILDER='FROM golang:1.27.1-bookworm@sha256:648f440f42a0958804efb24df176f806f9d353b41f1c0627f666428e40310f6b AS builder'
-readonly EXPECTED_RUNTIME='FROM gcr.io/distroless/static-debian13:nonroot@sha256:f7f8f729987ad0fdf6b05eeeae94b26e6a0f613bdf46feea7fc40f7bd72953e6'
+readonly EXPECTED_BUILDER='FROM golang:1.27.5-bookworm@sha256:e79d6c72d735d8597242a0b0d86b0dae30c83688517e4693316de69fef7b8e00 AS builder'
+readonly EXPECTED_RUNTIME='FROM gcr.io/distroless/static-debian13:nonroot@sha256:8ce6dd87e9823c5b48dcfb2c8604714ccb351ce59607327bcc4957448da279b5'
 
 mapfile -t from_lines < <(grep -E '^FROM[[:space:]]' "${dockerfile}")
 [[ "${#from_lines[@]}" -eq 2 ]] || fail "expected exactly 2 FROM lines, found ${#from_lines[@]}"

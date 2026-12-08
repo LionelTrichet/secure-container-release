@@ -1,7 +1,7 @@
 # Both base images are pinned by digest. No syntax directive: it would pull an
 # unpinned Dockerfile frontend image.
 
-FROM golang:1.27.1-bookworm@sha256:648f440f42a0958804efb24df176f806f9d353b41f1c0627f666428e40310f6b AS builder
+FROM golang:1.27.5-bookworm@sha256:e79d6c72d735d8597242a0b0d86b0dae30c83688517e4693316de69fef7b8e00 AS builder
 
 ARG VERSION
 ARG COMMIT
@@ -25,7 +25,7 @@ RUN test -n "${VERSION}" && test -n "${COMMIT}" && test -n "${BUILT_AT}" \
       -ldflags "-s -w -X ${module}/internal/version.Version=${VERSION} -X ${module}/internal/version.Commit=${COMMIT} -X ${module}/internal/version.BuiltAt=${BUILT_AT}" \
       -o /app/server ./cmd/server
 
-FROM gcr.io/distroless/static-debian13:nonroot@sha256:f7f8f729987ad0fdf6b05eeeae94b26e6a0f613bdf46feea7fc40f7bd72953e6
+FROM gcr.io/distroless/static-debian13:nonroot@sha256:8ce6dd87e9823c5b48dcfb2c8604714ccb351ce59607327bcc4957448da279b5
 
 ARG VERSION
 ARG COMMIT

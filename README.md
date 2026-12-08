@@ -52,7 +52,7 @@ Nothing reaches the registry until quality, runtime, vulnerability and SBOM chec
 ## Architecture
 
 - **Workload** — a Go service using only the standard library. It serves `GET /healthz` and `GET /version` on port 8080. `/version` returns the version, full commit SHA and commit timestamp injected at link time.
-- **Image** — a multi-stage build from `golang:1.27.1-bookworm` into `gcr.io/distroless/static-debian13:nonroot`, both pinned by digest. It runs as UID `65532`, with no shell, no package manager and no writable filesystem requirement.
+- **Image** — a multi-stage build from `golang:1.27.5-bookworm` into `gcr.io/distroless/static-debian13:nonroot`, both pinned by digest. It runs as UID `65532`, with no shell, no package manager and no writable filesystem requirement.
 - **CI** (`.github/workflows/ci.yml`) — pull requests and pushes to `main`, read-only permissions, no registry access.
 - **Release** (`.github/workflows/release.yml`) — runs only for the `v0.1.0` tag and is the only workflow with write, OIDC and attestation permissions.
 - **Scripts** (`scripts/`) — the verification logic used by `make`, CI and the release workflow.
@@ -63,7 +63,7 @@ See [ARCHITECTURE.md](ARCHITECTURE.md).
 
 | Component | Version |
 |-----------|---------|
-| Go | 1.27.1 (standard library only) |
+| Go | 1.27.5 (standard library only) |
 | Docker Buildx | 0.37.0 |
 | BuildKit | 0.33.0, pinned by digest |
 | Trivy | 0.74.0 |
@@ -74,11 +74,11 @@ See [ARCHITECTURE.md](ARCHITECTURE.md).
 | Action | Version | Pinned SHA |
 |--------|---------|------------|
 | `actions/checkout` | v7.0.1 | `3d3c42e5aac5ba805825da76410c181273ba90b1` |
-| `actions/setup-go` | v7.0.0 | `b7ad1dad31e06c5925ef5d2fc7ad053ef454303e` |
-| `docker/setup-buildx-action` | v4.3.0 | `37fe631027851001ddb9b187196cc803df7f5f0e` |
-| `docker/login-action` | v4.6.0 | `dbcb813823bdd20940b903addbd779551569679f` |
+| `actions/setup-go` | v7.1.0 | `d8cbb8045d7f43706b9177cceb36c1f91a6644d5` |
+| `docker/setup-buildx-action` | v4.4.1 | `f87e5991a6d7451dcb8d9637bfbc97413f497069` |
+| `docker/login-action` | v4.8.0 | `8aa5831fb8d48d8f76594c7ddde61ae58019f550` |
 | `actions/attest` | v4.2.2 | `1e69f48acb82d1966a394da916b4c1698aa569d6` |
-| `sigstore/cosign-installer` | v4.1.2 | `6f9f17788090df1f26f669e9d70d6ae9567deba6` |
+| `sigstore/cosign-installer` | v4.1.4 | `881c63bd87e38389154debd8331404ce7ca8a3ab` |
 
 Tool versions and checksum-file hashes live in [`build/versions.env`](build/versions.env).
 

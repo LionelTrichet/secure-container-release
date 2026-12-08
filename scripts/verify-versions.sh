@@ -11,7 +11,7 @@ expect() {
 }
 
 log "build/versions.env"
-expect GO_VERSION "${GO_VERSION}" 1.27.1
+expect GO_VERSION "${GO_VERSION}" 1.27.5
 expect TRIVY_VERSION "${TRIVY_VERSION}" 0.74.0
 expect SYFT_VERSION "${SYFT_VERSION}" 1.51.1
 expect COSIGN_VERSION "${COSIGN_VERSION}" 3.1.3

@@ -9,11 +9,11 @@ set -euo pipefail
 allowlist() {
 	cat <<'PINS'
 actions/checkout 3d3c42e5aac5ba805825da76410c181273ba90b1 v7.0.1
-actions/setup-go b7ad1dad31e06c5925ef5d2fc7ad053ef454303e v7.0.0
-docker/setup-buildx-action 37fe631027851001ddb9b187196cc803df7f5f0e v4.3.0
-docker/login-action dbcb813823bdd20940b903addbd779551569679f v4.6.0
+actions/setup-go d8cbb8045d7f43706b9177cceb36c1f91a6644d5 v7.1.0
+docker/setup-buildx-action f87e5991a6d7451dcb8d9637bfbc97413f497069 v4.4.1
+docker/login-action 8aa5831fb8d48d8f76594c7ddde61ae58019f550 v4.8.0
 actions/attest 1e69f48acb82d1966a394da916b4c1698aa569d6 v4.2.2
-sigstore/cosign-installer 6f9f17788090df1f26f669e9d70d6ae9567deba6 v4.1.2
+sigstore/cosign-installer 881c63bd87e38389154debd8331404ce7ca8a3ab v4.1.4
 PINS
 }
 
