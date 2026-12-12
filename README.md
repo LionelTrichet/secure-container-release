@@ -64,11 +64,11 @@ See [ARCHITECTURE.md](ARCHITECTURE.md).
 | Component | Version |
 |-----------|---------|
 | Go | 1.27.5 (standard library only) |
-| Docker Buildx | 0.37.0 |
-| BuildKit | 0.33.0, pinned by digest |
-| Trivy | 0.74.0 |
-| Syft | 1.51.1 |
-| Cosign | 3.1.3 |
+| Docker Buildx | 0.39.1 |
+| BuildKit | 0.35.2, pinned by digest |
+| Trivy | 0.77.0 |
+| Syft | 1.57.2 |
+| Cosign | 3.1.6 |
 | Runner | `ubuntu-24.04` |
 
 | Action | Version | Pinned SHA |
@@ -93,7 +93,7 @@ make image
 make smoke
 ```
 
-Full security verification also needs Trivy 0.74.0 and Syft 1.51.1:
+Full security verification also needs Trivy 0.77.0 and Syft 1.57.2:
 
 ```bash
 make verify-local

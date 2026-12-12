@@ -8,8 +8,8 @@
 
 For full security verification:
 
-- Trivy 0.74.0
-- Syft 1.51.1
+- Trivy 0.77.0
+- Syft 1.57.2
 
 `make doctor` checks the base requirements; `scripts/require-security-tools.sh` checks Trivy and Syft.
 

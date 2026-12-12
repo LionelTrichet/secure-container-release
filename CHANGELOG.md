@@ -4,6 +4,15 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+### Changed
+
+- Build with Go 1.27.5 and move the golang and distroless base images and
+  the Action pins together, so Dependabot updates no longer fail `make check`
+  one pin at a time.
+- Update the security tooling: Trivy 0.77.0, Syft 1.57.2, Cosign 3.1.6,
+  Docker Buildx 0.39.1 and BuildKit 0.35.2, pinned by digest. The Trivy and
+  Syft checksum file hashes in `build/versions.env` follow the new releases.
+
 ## [0.1.0]
 
 ### Added

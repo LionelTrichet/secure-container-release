@@ -62,7 +62,7 @@ The runtime image is distroless and static: no shell, no package manager. It run
 
 ## BuildKit Pinning
 
-CI and release set up Buildx 0.37.0 with the `docker-container` driver and `moby/buildkit:v0.33.0-ubuntu` pinned by digest. BuildKit's automatic provenance and SBOM are disabled; attestations come only from `actions/attest`.
+CI and release set up Buildx 0.39.1 with the `docker-container` driver and `moby/buildkit:v0.35.2-ubuntu` pinned by digest. BuildKit's automatic provenance and SBOM are disabled; attestations come only from `actions/attest`.
 
 ## Vulnerability Policy
 

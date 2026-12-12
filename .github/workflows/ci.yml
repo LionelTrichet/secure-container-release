@@ -48,10 +48,10 @@ jobs:
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
         with:
-          version: v0.37.0
+          version: v0.39.1
           driver: docker-container
           driver-opts: |
-            image=moby/buildkit:v0.33.0-ubuntu@sha256:f9f89565e1a4e0a5f395b2bff4e7ebf07b753a82c7c7e1ea75472c8556937e83
+            image=moby/buildkit:v0.35.2-ubuntu@sha256:adbecc081bf760237c10629fd7a20028fdff8c5c5e765d006550168deedfb00f
 
       - name: Tool versions
         run: |
