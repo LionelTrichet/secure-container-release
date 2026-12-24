@@ -37,7 +37,8 @@ check: fmt-check
 	@$(MAKE) --no-print-directory verify-action-pins
 	@$(MAKE) --no-print-directory verify-dockerfile
 	@$(MAKE) --no-print-directory verify-versions
-	bash -n scripts/*.sh
+	@for script in scripts/*.sh; do bash -n "$$script"; done
+	@printf 'PASS: bash -n\n'
 	@printf 'PASS: make check\n'
 
 image:

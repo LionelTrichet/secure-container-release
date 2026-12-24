@@ -13,6 +13,10 @@ All notable changes to this project are documented in this file.
   Docker Buildx 0.39.1 and BuildKit 0.35.2, pinned by digest. The Trivy and
   Syft checksum file hashes in `build/versions.env` follow the new releases.
 
+### Fixed
+
+- `make check` runs `bash -n` on every script instead of only the first one.
+
 ## [0.1.0]
 
 ### Added
