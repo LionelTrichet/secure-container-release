@@ -9,7 +9,9 @@ set -euo pipefail
 install_dir="${INSTALL_DIR:-/usr/local/bin}"
 work_dir="$(mktemp -d)"
 cleanup() { rm -rf "${work_dir}"; }
-trap cleanup EXIT INT TERM
+trap cleanup EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
 
 install_binary() {
 	if [[ -w "${install_dir}" ]]; then

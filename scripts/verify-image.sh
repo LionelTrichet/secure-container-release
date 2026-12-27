@@ -23,7 +23,9 @@ cleanup() {
 		docker rm -f "${container}" >/dev/null 2>&1 || true
 	fi
 }
-trap cleanup EXIT INT TERM
+trap cleanup EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
 
 log "Image configuration: ${image}"
 user="$(docker image inspect "${image}" --format '{{.Config.User}}')"

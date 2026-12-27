@@ -16,6 +16,8 @@ All notable changes to this project are documented in this file.
 ### Fixed
 
 - `make check` runs `bash -n` on every script instead of only the first one.
+- `verify-image.sh` and `install-ci-tools.sh` stop on INT and TERM instead of
+  going on after the cleanup.
 
 ## [0.1.0]
 
